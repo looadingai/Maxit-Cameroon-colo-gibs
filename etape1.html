@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaxIt Cameroun - Demande de Prêt</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background: #f5f5f5; min-height: 100vh; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .header { background: linear-gradient(135deg, #ff6600 0%, #cc5200 100%); color: white; padding: 25px; text-align: center; }
+        .logo { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+        .step-indicator { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; }
+        .step-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+        .step-dot.active { background: white; transform: scale(1.3); }
+        .content { padding: 30px; }
+        h2 { color: #333; margin-bottom: 5px; font-size: 20px; }
+        .step-number { color: #ff6600; font-size: 14px; font-weight: bold; margin-bottom: 20px; display: block; }
+        .section { margin-bottom: 30px; }
+        .section-title { color: #666; font-size: 14px; margin-bottom: 10px; font-weight: bold; }
+        select { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; background: #f9f9f9; }
+        select:focus { outline: none; border-color: #ff6600; background: white; }
+        .loan-amount-display { font-size: 32px; font-weight: bold; color: #ff6600; text-align: center; margin: 15px 0; }
+        .amount-slider { width: 100%; margin: 20px 0; }
+        .term-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        .term-option { padding: 15px; border: 2px solid #ddd; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .term-option:hover { border-color: #ff6600; }
+        .term-option.selected { border-color: #ff6600; background: #fff3e6; }
+        .purpose-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+        .purpose-option { padding: 15px; border: 2px solid #ddd; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .purpose-option:hover { border-color: #ff6600; }
+        .purpose-option.selected { border-color: #ff6600; background: #fff3e6; }
+        .button-group { display: flex; justify-content: space-between; margin-top: 40px; }
+        .btn { padding: 15px 30px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; border: none; transition: all 0.3s; }
+        .btn-next { background: linear-gradient(135deg, #ff6600 0%, #cc5200 100%); color: white; width: 100%; }
+        .btn-next:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,102,0,0.4); }
+        .footer { text-align: center; padding: 20px; color: #999; font-size: 12px; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">MaxIt</div>
+            <h1>Demande de Prêt</h1>
+            <div class="step-indicator">
+                <div class="step-dot active"></div>
+                <div class="step-dot"></div>
+                <div class="step-dot"></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <span class="step-number">Étape 1 sur 3</span>
+            <h2>Détails du prêt</h2>
+
+            <div class="section">
+                <div class="section-title">Type de prêt</div>
+                <select id="loanType">
+                    <option value="personal" selected>Prêt personnel</option>
+                    <option value="business">Prêt professionnel</option>
+                    <option value="education">Prêt scolaire</option>
+                    <option value="emergency">Prêt d'urgence</option>
+                </select>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Montant du prêt (FCFA)</div>
+                <div class="loan-amount-display" id="amountDisplay">5 000</div>
+                <input type="range" id="amountSlider" class="amount-slider" min="1000" max="100000" value="5000" step="500">
+            </div>
+
+            <div class="section">
+                <div class="section-title">Durée du prêt</div>
+                <div class="term-options">
+                    <div class="term-option selected" data-months="3">3 Mois</div>
+                    <div class="term-option" data-months="6">6 Mois</div>
+                    <div class="term-option" data-months="12">12 Mois</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">Objet du prêt</div>
+                <p style="color: #666; margin-bottom: 15px; font-size: 14px;">À quoi servira votre prêt ?</p>
+                <div class="purpose-options">
+                    <div class="purpose-option" data-purpose="food">Nourriture</div>
+                    <div class="purpose-option" data-purpose="education">Éducation</div>
+                    <div class="purpose-option" data-purpose="medical">Médical</div>
+                    <div class="purpose-option" data-purpose="business">Commerce</div>
+                    <div class="purpose-option" data-purpose="emergency">Urgence</div>
+                    <div class="purpose-option" data-purpose="other">Autre</div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-next" onclick="nextStep()">ÉTAPE SUIVANTE</button>
+            </div>
+        </div>
+
+        <div class="footer">© 2025 MaxIt Cameroun</div>
+    </div>
+
+    <script>
+        let applicationData = JSON.parse(localStorage.getItem('loanApplication')) || {
+            loanType: 'personal',
+            loanAmount: 5000,
+            loanTerm: 3,
+            purpose: 'food'
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const amountSlider = document.getElementById('amountSlider');
+            const amountDisplay = document.getElementById('amountDisplay');
+
+            amountSlider.value = applicationData.loanAmount || 5000;
+            amountDisplay.textContent = (applicationData.loanAmount || 5000).toLocaleString('fr-FR');
+
+            amountSlider.addEventListener('input', function() {
+                const amount = parseInt(this.value);
+                amountDisplay.textContent = amount.toLocaleString('fr-FR');
+                applicationData.loanAmount = amount;
+            });
+
+            document.getElementById('loanType').value = applicationData.loanType || 'personal';
+            document.getElementById('loanType').addEventListener('change', function() {
+                applicationData.loanType = this.value;
+            });
+
+            document.querySelectorAll('.term-option').forEach(option => {
+                if (parseInt(option.getAttribute('data-months')) === applicationData.loanTerm) {
+                    document.querySelectorAll('.term-option').forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                }
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.term-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    applicationData.loanTerm = parseInt(this.getAttribute('data-months'));
+                });
+            });
+
+            document.querySelectorAll('.purpose-option').forEach(option => {
+                if (option.getAttribute('data-purpose') === applicationData.purpose) {
+                    document.querySelectorAll('.purpose-option').forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                }
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.purpose-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    applicationData.purpose = this.getAttribute('data-purpose');
+                });
+            });
+        });
+
+        function nextStep() {
+            localStorage.setItem('loanApplication', JSON.stringify(applicationData));
+            window.location.href = 'etape2.html';
+        }
+    </script>
+</body>
+</html>
